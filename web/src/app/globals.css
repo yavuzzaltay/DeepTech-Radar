@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #09090b;
+  color: #f4f4f5;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans), sans-serif;
+}
+
+.num,
+table,
+input,
+select,
+button.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select {
+  border-radius: 2px;
+}
+
+select.field,
+input.field {
+  appearance: none;
+  background-color: #111114;
+  border: 1px solid #27272a;
+  color: #f4f4f5;
+  height: 36px;
+  padding: 0 28px 0 10px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+}
+
+select.field {
+  background-image: linear-gradient(45deg, transparent 50%, #71717a 50%), linear-gradient(135deg, #71717a 50%, transparent 50%);
+  background-position: calc(100% - 14px) 16px, calc(100% - 9px) 16px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+input[type="range"].weight {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].weight::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #38bdf8;
+  border: 0;
+  cursor: pointer;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #sourcing-brief,
+  #sourcing-brief *,
+  #ic-dossier,
+  #ic-dossier * {
+    visibility: visible;
+  }
+
+  #sourcing-brief,
+  #ic-dossier {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: #111;
+    background: #fff;
+  }
+}

@@ -1,0 +1,183 @@
+# DeepTech dataset audit
+
+- Generated: `2026-12-16T14:29:59.762996+00:00`
+- Pipeline: `1.0.0`
+- Embeddings: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+- Projection: `umap`
+- PII tokens stripped during prepare: `0`
+
+## Counts
+
+- Total: 142
+- YC_REF: 48
+- METU70_PORTFOLIO: 1
+- TR_CANDIDATE: 48
+- EU_CANDIDATE: 45
+
+## Sources
+
+- Y Combinator OSS API: HTTP 200, records 70, fetched 2026-12-16T14:28:30.245625+00:00, `https://yc-oss.github.io/api/companies/all.json`
+- European DeepTech (YC Europe + CORDIS): HTTP 200, records 47, fetched 2026-12-16T14:28:35.919113+00:00, `https://cordis.europa.eu/search`
+- METU70 Ventures: HTTP 200, records 1, fetched 2026-12-16T14:28:45.930220+00:00, `https://www.odtu70.vc/en/portfolio`
+- ODTU Teknokent: HTTP 200, records 127, fetched 2026-12-16T14:28:46.938897+00:00, `https://odtuteknokent.com.tr/en/companies/all-companies.php`
+- Bilkent Cyberpark: HTTP 0, records 0, fetched 2026-12-16T14:28:47.083571+00:00, `https://www.cyberpark.com.tr/firma-arsiv`
+
+## Connector notes
+
+- parsed 6036 companies with websites; selected 70 non-EU DeepTech rows
+- YC Europe 39; CORDIS homepage rows 8. contenttype='project' AND cybersecurity -> 2 with homepage | contenttype='project' AND (robotics OR 'industri -> 1 with homepage | contenttype='project' AND (hydrogen OR 'energy s -> 0 with homepage | contenttype='project' AND (defence OR defense OR -> 0 with homepage | CORDIS SME detail homepages 5 from 16 projects
+- EN and TR portfolio pages were both fetched. Public cards with a website and description: 1. As of this fetch the fund's only disclosed portfolio company is M-Based (first investment, October 2026). Press pages do not name additional holdings.
+- directory file https://odtuteknokent.com.tr/assets/data/companies.json; descriptions are taken from each company's own site during verification
+- Cyberpark unavailable: ConnectError
+
+## Dropped
+
+- outside target verticals: 137
+- description shorter than 40: 35
+- incumbent or government host: 17
+- unreachable: ConnectError: 15
+- off thesis: 15
+- not early stage: 13
+- GET 403: 12
+- non-product consultancy: 9
+- http 404: 6
+- unreachable: ConnectTimeout: 3
+- social host is not a corporate website: 2
+- unreachable: ReadError: 2
+- unreachable: ReadTimeout: 2
+- duplicate of TR_CANDIDATE: 2
+- blocked: dns failed for www.gsatcom.com: 1
+- blocked: dns failed for www.kaesystems.com: 1
+- blocked: dns failed for beren.studio: 1
+- blocked: dns failed for www.fugigames.com: 1
+- blocked: dns failed for gerofy.com: 1
+- unreachable: HTTPError: 1
+- duplicate of EU_CANDIDATE: 1
+
+- `fabraix.com` Fabraix — incumbent or government host
+- `dispatch.space` Dispatch — outside target verticals
+- `constellation.space` Constellation Space — outside target verticals
+- `leanlog-ai.cloudflareaccess.com` Bizmark — social host is not a corporate website
+- `traceforce.ai` Traceforce — incumbent or government host
+- `usetorus.com` Torus — incumbent or government host
+- `squid.energy` Squid — outside target verticals
+- `escape.tech` Escape — not early stage
+- `oneleet.com` Oneleet — not early stage
+- `beyond-aero.com` Beyond Aero — not early stage
+- `hexaagents.com` Hexa — outside target verticals
+- `carboncrusher.io` Carbon Crusher — unreachable: ConnectError
+- `zeit-ai.com` Zeit AI — outside target verticals
+- `elyos.ai` Elyos AI — not early stage
+- `powercell.se` Powercell Sweden AB — unreachable: ConnectError
+- `europamedia.org` EUROPA MEDIA — unreachable: ConnectError
+- `astech.tr` ASTECH Havacılık ve Savunma Sanayi Anonim Şirketi ODTÜ TEKNOKENT Şubesi — description shorter than 40
+- `bites.com.tr` BİTES SAVUNMA HAVACILIK VE UZAY TEKNOLOJİLERİ YAZILIM ELEKTRONİK TİCARET A.Ş — outside target verticals
+- `linguaverse.ai` EDUPRIME YAPAY ZEKA ROBOTİK TEKNOLOJİLERİ EĞİTİM DANIŞMANLIK ANONİM ŞİRKETİ — outside target verticals
+- `kuzguntech.com` KUZGUN SAVUNMA HAVAClLlK MÜHENDiSLiK SANAYİ VE TİCARET ANONİM ŞİRKETİ — outside target verticals
+- `agentscope.ai` Agentscope Yapay Zeka Teknolojileri Anonim Şirketi — outside target verticals
+- `aimtech.com.tr` AIMTECH ELEKTRONİK TASARIM ÜRETİM SAVUNMA BİLİŞİM İNŞAAT ARAŞTIRMA GELİŞTİRME Hİ — outside target verticals
+- `btbtech.io` BEGIN TO BEYOND TECHNOLOGY YAZILIM VE YAPAY ZEKA TEKNOLOJİLERİ ANONİM ŞİRKETİ — outside target verticals
+- `rksoft.com.tr` Bombus Ai Yapay Zeka Teknolojileri Anonim Şirketi — http 404
+- `cyenerji.com` CY Enerji Limited Şirketi — http 404
+- `cyberwise.com.tr` CYBERWİSE SİBER GÜVENLİK TİCARET ANONİM ŞİRKETİ — unreachable: ConnectTimeout
+- `gurubase.io` DDOSIFY YAZILIM TEKNOLOJİLERİ ANONİM ŞİRKETİ — outside target verticals
+- `elekon-tr.com` Elekon Enerji Sistemleri Sanayi ve Ticaret Anonim Şirketi — GET 403
+- `enovas.com.tr` ENOVAS SAVUNMA TEKNOLOJİLERİ ANONİM ŞİRKETİ — description shorter than 40
+- `fev.com` FEV TR OTOMOTİV VE ENERJİ ARAŞTIRMA VE MÜHENDİSLİK LİMİTED ŞİRKETİ — outside target verticals
+- `gatelesis.com` GA TELESIS DIGITAL INNOVATION GROUP HAVACILIK VE UZAY YAZILIM VE TEKNOLOJiLERi A — outside target verticals
+- `ion-metal.com` ION ENDÜSTRİYEL METALÜRJİ ARAŞTIRMA VE GELİŞTİRME A.Ş. — description shorter than 40
+- `i4.com.tr` İ4 İNŞAAT YAZILIM ENERJİ EĞİTİM DANIŞMANLIK ARAŞTIRMA GELİŞTİRME SANAYİ VE TİCAR — outside target verticals
+- `lentatek.com` Lentatek Uzay Havacılık ve Teknoloji A.Ş. — unreachable: ConnectError
+- `mke.gov.tr` Makine ve Kimya Endüstrisi A.Ş. — incumbent or government host
+- `desistek.com.tr` Maren Robotics Elektronik Yazılım Sanayi Ve Ticaret Anonim Şirketi — outside target verticals
+- `metoxenergy.com` Metox Enerji Malzemeleri Ve İthalat İhracat Danışmanlık Anonim Şirketi — outside target verticals
+- `milvus.com.tr` MİLVUS ROBOTİCS TEKNOLOJİ ANONİM ŞİRKETİ — http 404
+- `novator.energy` NOVATOR ENERJİ ANONİM ŞİRKETİ — outside target verticals
+- `novit.ai` Ocak Uzay Teknolojileri Bilişim ve Havacılık Elektronik Danışmanlık Müteahhitlik — non-product consultancy
+- `ogemsan.com.tr` OGEM OTOMASYON GEREÇLERİ VE ELEKTROMEKANİK SANAYİ TİCARET ANONİM ŞİRKETİ — outside target verticals
+- `pixldata.com` PİXLDATA YAPAY ZEKA TEKNOLOJİ LTD.ŞTİ. — outside target verticals
+- `sdt.com.tr` SDT UZAY VE SAVUNMA TEKNOLOJİLERİ AŞ. — incumbent or government host
+- `sobesoftware.com` SOBE YAZILIM VE SIBER GÜVENLİK TEKNOLOJLERİ TİCARET ANONİM ŞİRKETİ — outside target verticals
+- `teknolus.com` TEKNOLUS ENERJİ EĞİTİM MÜHENDİSLİK BİLİŞİM DANIŞMANLIK İTHALAT İHRACAT SANAYİ VE — http 404
+- `torug.ai` TORUG YAPAY ZEKA VE BİLİŞİM TEKNOLOJİLERİ ANONİM ŞİRKETİ — outside target verticals
+- `tusas.com` TUSAŞ - TÜRK HAVACILIK VE UZAY SANAYİİ ANONİM ŞİRKETİ — incumbent or government host
+- `viseur.ai` Viseur AI Sağlık ve Yapay Zeka Teknolojileri A.Ş. — description shorter than 40
+- `beevision.ai` 3DTİM ELEKTRONİK ANONİM ŞİRKETİ — outside target verticals
+- `abisteknoloji.com.tr` Abis Teknoloji Ltd. Şti. — outside target verticals
+- `adaptteen.com` Adaptteen Teknoloji Dijital Rehberlik ve Gelişim Platformu Anonim Şirketi — GET 403
+- `advantion.com.tr` ADVANTION SYSTEMS TEKNOLOJİ ANONİM ŞİRKETİ — unreachable: ConnectError
+- `aerotim.com.tr` AEROTİM MÜHENDİSLİK YAZILIM VE DANIŞMANLIK SANAYİ TİCARET LİMİTED ŞİRKETİ — outside target verticals
+- `agrosus.com` AGROSUS TEKNOLOJİ ANONİM ŞİRKETİ — outside target verticals
+- `aisfield.com` AIS Yazılım ve Bilgisayar Sistemleri Anonim Şirketi — outside target verticals
+- `akrateknoloji.com` AKRA TEKNOLOJİ YAZILIM ARAŞTIRMA GELİŞTİRME SANAYİ TİCARET LİMİTED ŞİRKETİ — outside target verticals
+- `alyo.com.tr` ALYO BİLİŞİM A.Ş. — outside target verticals
+- `arduvaz.com.tr` Arduvaz Mühendislik Sanayi ve Ticaret Limited Şirketi — unreachable: ReadError
+- `armongate.com` ARMON TEKNOLOJİ A.Ş. — description shorter than 40
+- `kybelesgarden.com` AS BİYOTEKNOLOJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ — GET 403
+- `atos.ai` Atos Bilişim ve Danışmanlık A.Ş. — incumbent or government host
+- `ayesas.com` AYDIN YAZILIM VE ELEKTRONİK SANAYİ ANONİM ŞİRKETİ — unreachable: ConnectError
+- `basarsoft.com.tr` BAŞARSOFT BİLGİ TEKNOLOJİLERİ ANONİM ŞİRKETİ — outside target verticals
+- `bias.com.tr` BİAS MÜHENDİSLİK LİMİTED ŞİRKETİ — incumbent or government host
+- `binalyze.ai` Binalyze Yazılım A.Ş. — GET 403
+- `birizyazilim.com` BİRİZ BİLGİ TEKNOLOJİ YAZILIM ANONİM ŞİRKETİ — outside target verticals
+- `blok-z.com` Blok-Z Bilişim Teknolojileri AŞ — unreachable: ReadTimeout
+- `chef.gs` CHEF GAME STUDİO YAZILIM TEKNOLOJİLERİ LİMİTED ŞİRKETİ — description shorter than 40
+- `dalakgames.com` Dalak Games Bilişim Teknoloji Tic. Ltd. Şti. — off thesis
+- `deepsee.tr` DeepSee Teknoloji A.Ş. — outside target verticals
+- `dinomoregames.com` Dinomore Games Yazılım Oyun Teknolojileri Ltd. Şti. — off thesis
+- `earfit.com.tr` EARFIT AKUSTİK VE İLERİ TEKNOLOJİLER ANONİM ŞİRKETİ — outside target verticals
+- `eda-ltd.com.tr` EDA TASARIM ANALİZ MÜHENDİSLİK VE BİLGİSAYAR HİZMETLERİ LİMİTED ŞİRKETİ — outside target verticals
+- `entera.com.tr` Entera Teknoloji A.Ş. — description shorter than 40
+- `depersonthegame.com` ERROR THING OYUN TEKNOLOJİLERİ LİMİTED ŞİRKETİ — description shorter than 40
+- `etseteknoloji.com.tr` ETSE TEKNOLOJİ ANONİM ŞİRKETİ — outside target verticals
+- `eyesoft.com.tr` EYESOFT BİLİŞİM EĞİTİM YAYINCILIK İLETİŞİM VE DANIŞMANLIK ANONİM ŞİRKETİ — outside target verticals
+- `farmlabs.io` FARMLABS TARIM TEKNOLOJİLERİ VE ARGE ANONİM ŞİRKETİ — off thesis
+- `gamebra.in` Gamebrain Yazılım Teknolojileri Anonim Şirketi — outside target verticals
+- `gclabmuhendislik.com` GCLAB MÜHENDİSLİK ANONİM ŞİRKETİ — outside target verticals
+- `geosys.com.tr` GEOSYS BİLİŞİM SİSTEMLERİ ANONİM ŞİRKETİ — incumbent or government host
+- `gsatcom.com` GSATCOM UZAY TEKNOLOJİLERİ ANONİM ŞİRKETİ — blocked: dns failed for www.gsatcom.com
+- `halici.com.tr` HALICI BİLGİ İŞLEM SANAYİ VE TİCARET ANONİM ŞİRKETİ — outside target verticals
+- `hgmekanik.com.tr` HG MEKANİK AR-GE MÜHENDİSLİK YAZILIM DANIŞMANLIK SANAYİ VE TİCARET LİMİTED ŞİRKE — outside target verticals
+- `icterra.com` ICTERRA BİLGİ VE İLETİŞİM TEKNOLOJİLERİ SANAYİ VE TİCARET ANONİM ŞİRKETİ — outside target verticals
+- `voiser.net` INNOLAB TEKNOLOJİ LİMİTED ŞİRKETİ — outside target verticals
+- `infodif.com` İNFODİF YAZILIM VE BİLİŞİM TEKNOLOJİLERİ SANAYİ VE TİCARET ANONİM ŞİRKETİ — outside target verticals
+- `innova.com.tr` İNNOVA BİLİŞİM ÇÖZÜMLERİ ANONİM ŞİRKETİ — unreachable: ReadError
+- `aykac.net` İSMAİL TAHA AYKAÇ - AYKAÇ BİLİŞİM — unreachable: ConnectError
+- `kaesystems.com` KAE Sistem Bilişim ve Telekomünikasyon A.Ş. — blocked: dns failed for www.kaesystems.com
+- `kargagames.com` KARGA OYUN YAZILIM TEKNOLOJİLERİ ANONİM ŞİRKETİ — off thesis
+- `kobay.com.tr` KOBAY DENEY HAYVANLARI LABORATUARI SANAYİ VE TİCARET A.Ş. — off thesis
+- `kolej1928.com.tr` Kolej1928 Özel Eğitim Öğretim Hizmetleri Tic. ve San. AŞ — outside target verticals
+- `kuartismed.com` KUARTİSMED MEDİKAL ARAŞTIRMA GELİŞTİRME DANIŞMANLIK EĞİTİM SANAYİ VE TİCARET ANO — outside target verticals
+- `larsa4d.com` LARSA Eurasia ARGE ve Yazılım Anonim Şirketi — outside target verticals
+- `loreheim.com` LOREHEIM YAZILIM LİMİTED ŞİRKETİ — outside target verticals
+- `maglab.com.tr` MAGLAB OYUN TEKNOLOJİLERİ BİLİŞİM YAZILIM TASARIM YAYINCILIK TİCARET ANONİM ŞİRK — off thesis
+- `metaverse.com.tr` METAVERSE YAZILIM BİLİŞİM TİCARET LİMİTED ŞİRKETİ — off thesis
+- `mevaavionics.com` MEVA AVİYONİK SİSTEMLER TEKNOLOJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ — description shorter than 40
+- `mindway.studio` MINDWAY YAZILIM TEKNOLOJİLERİ ANONİM ŞİRKETİ — outside target verticals
+- `mikrosistemler.com.tr` MİKROSİSTEMLER SANAYİ VE TİCARET LİMİTED ŞİRKETİ — description shorter than 40
+- `milsoft.com.tr` MİLSOFT Yazılım Teknolojileri A.Ş. — incumbent or government host
+- `nanobiz.com.tr` NANOBİZ TEKNOLOJİ A.Ş. — outside target verticals
+- `nano-sis.com.tr` NANOSİS BİLİMSEL CİHAZLAR TEKNOLOJİ DANIŞMANLIK VE MÜHENDİSLİK SANAYİ VE TİCARET — description shorter than 40
+- `nebulasoft.net` NEBULASOFT TEKNOLOJİ ANONİM ŞİRKETİ — outside target verticals
+- `metunic.com.tr` Odtü Geliştirme Vakfı Bilgi Teknolojileri Sanayi ve Ticaret Anonim Şirketi — outside target verticals
+- `opedev.com` OPEDEV MEDİKAL ELEKTRONİK YAZILIM MÜHENDİSLİK MAKİNA İMALAT SANAYİ VE TİCARET Lİ — outside target verticals
+- `optiyol.com` Optiyol Karar Destek Teknolojileri A.Ş. — outside target verticals
+- `otest.com.tr` OTEST OTOMOTİV TEST VE TAŞIT ARAŞTIRMA GELİŞTİRME DANIŞMANLIK SANAYİ VE TİCARET  — http 404
+- `citysurf.com.tr` PİRİREİS BİLİŞİM TEKNOLOJİLERİ YAZILIM MÜHENDİSLİK BİLGİSAYAR EĞİTİM TİCARET LİM — description shorter than 40
+- `presify.ai` Presify Analitik Yazılım A.Ş. — outside target verticals
+- `3yteknoloji.com.tr` 3Y TEKNOLOJİ YAZILIM DONANIM BİLİŞİM ELEKTRONİK DANIŞMANLIK EĞİTİM SANAYİ VE TİC — outside target verticals
+- `411gamestudio.com` 411 GAMES OYUN YAZILIM VE TEKNOLOJİ ANONİM ŞİRKETİ — outside target verticals
+- `acibademtechnology.com` Acıbadem Teknoloji A.Ş. — off thesis
+- `adesso.com.tr` ADESSO TURKEY BİLGİ TEKNOLOJİLERİ LİMİTED ŞİRKETİ — outside target verticals
+- `aeon.gs` AEON GAME OYUN STÜDYO YAZILIM VE ANİMASYON ANONİM ŞİRKETİ — description shorter than 40
+- `agrimetre.com` Agrimetre Yazılım ve Danışmanlık Ltd. Şti — off thesis
+- `agrosynergos.com` AGRO SYNERGOS TARIM TİCARET VE SAN. A.Ş. — off thesis
+- `agrovisio.com.tr` AGROVİSİO TARIM BİLİŞİM LİMİTED ŞİRKETİ — GET 403
+- `aifaturkey.com` AIFA TURKEY YAZILIM MÜHENDİSLİK VE TEKNOLOJİ A.Ş. — unreachable: ConnectError
+
+## Rules
+
+- No invented companies. Rows without a live public source were not filled in.
+- Website checks use http/https only, block private addresses, cap the body at 2MB, and allow at most 3 redirects.
+- METU70 count matches companies with a public description and website on the portfolio page.
+- Venture-studio prose is a deterministic heuristic unless `copySource` is `llm`.

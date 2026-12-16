@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Egress Health",
+    "slug": "egress-health",
+    "website": "https://tryegress.com",
+    "all_locations": "San Francisco, CA, USA",
+    "long_description": "Egress Health builds AI agents to automate revenue cycle management, starting with dental offices. Workflows span eligibility checks, claims scrubbing, payment posting, and denial management.",
+    "one_liner": "Automated revenue cycle management, starting with dentists",
+    "team_size": 2,
+    "industry": "Healthcare",
+    "subindustry": "Healthcare",
+    "tags": ["Workflow Automation", "Healthcare"],
+    "batch": "W25",
+    "status": "Active",
+    "regions": ["United States of America", "America / Canada"],
+    "stage": "Early",
+    "nonprofit": false,
+    "url": "https://www.ycombinator.com/companies/egress-health"
+  }
+]
